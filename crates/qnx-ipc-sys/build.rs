@@ -133,7 +133,8 @@ fn main() {
     let qnx_target = env::var("QNX_TARGET").unwrap_or_else(|_| {
         panic!(
             "QNX_TARGET is not set. qnx-ipc-sys generates its bindings from the QNX SDP 8.0 \
-             headers: run `source tools/env.sh` (which sources qnxsdp-env.sh) before building."
+             headers: source qnxsdp-env.sh from your SDP install before building (in the \
+             qnx-ipc repository, `source tools/env.sh` does this)."
         )
     });
     let include = PathBuf::from(&qnx_target).join("usr/include");

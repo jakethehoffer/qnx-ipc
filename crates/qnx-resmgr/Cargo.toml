@@ -6,8 +6,12 @@ edition.workspace = true
 license.workspace = true
 repository.workspace = true
 rust-version.workspace = true
-publish = false
+readme = "README.md"
+documentation = "https://jakethehoffer.github.io/qnx-ipc/api/qnx_resmgr/"
+homepage = "https://github.com/jakethehoffer/qnx-ipc"
+keywords = ["qnx", "resource-manager", "neutrino", "rtos", "device"]
+categories = ["os", "embedded", "api-bindings"]
 
 [dependencies]
-qnx-ipc-sys = { path = "../qnx-ipc-sys" }
-qnx-ipc = { path = "../qnx-ipc" }
+qnx-ipc-sys = { path = "../qnx-ipc-sys", version = "0.1.0" }
+qnx-ipc = { path = "../qnx-ipc", version = "0.1.0" }

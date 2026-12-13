@@ -1,0 +1,106 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Safe Rust for QNX 8.0 native message passing, pulses and named channels."><title>qnx_ipc - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2" crossorigin href="../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../static.files/rustdoc-46132b98.css"><meta name="rustdoc-vars" data-root-path="../" data-static-root-path="../static.files/" data-current-crate="qnx_ipc" data-themes="" data-resource-suffix="" data-rustdoc-version="1.85.1 (4eb161250 2025-03-15)" data-channel="1.85.1" data-search-js="search-75f5ac3e.js" data-settings-js="settings-0f613d39.js" ><script src="../static.files/storage-59e33391.js"></script><script defer src="../crates.js"></script><script defer src="../static.files/main-5f194d8c.js"></script><noscript><link rel="stylesheet" href="../static.files/noscript-893ab5e7.css"></noscript><link rel="alternate icon" type="image/png" href="../static.files/favicon-32x32-6580c154.png"><link rel="icon" type="image/svg+xml" href="../static.files/favicon-044be391.svg"></head><body class="rustdoc mod crate"><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><nav class="mobile-topbar"><button class="sidebar-menu-toggle" title="show sidebar"></button></nav><nav class="sidebar"><div class="sidebar-crate"><h2><a href="../qnx_ipc/index.html">qnx_ipc</a><span class="version">0.1.0</span></h2></div><div class="sidebar-elems"><ul class="block"><li><a id="all-types" href="all.html">All Items</a></li></ul><section id="rustdoc-toc"><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#example" title="Example">Example</a></li></ul><h3><a href="#structs">Crate Items</a></h3><ul class="block"><li><a href="#structs" title="Structs">Structs</a></li><li><a href="#enums" title="Enums">Enums</a></li><li><a href="#traits" title="Traits">Traits</a></li><li><a href="#types" title="Type Aliases">Type Aliases</a></li></ul></section><div id="rustdoc-modnav"></div></div></nav><div class="sidebar-resizer"></div><main><div class="width-limiter"><rustdoc-search></rustdoc-search><section id="main-content" class="content"><div class="main-heading"><h1>Crate <span>qnx_ipc</span><button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../src/qnx_ipc/lib.rs.html#1-71">Source</a> </span></div><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>Safe Rust for QNX 8.0 native message passing, pulses and named channels.</p>
+<p>QNX processes talk by synchronous message passing: a client sends a message
+and stays blocked until the server replies. This crate wraps that kernel API
+(<code>ChannelCreate</code>, <code>ConnectAttach</code>, <code>MsgSendv</code>, <code>MsgReceive</code>, <code>MsgReply</code>,
+<code>MsgError</code>, <code>MsgRead</code>, <code>MsgSendPulse</code>, <code>name_attach</code>, <code>name_open</code>, and timers
+that deliver pulses) in owned types:</p>
+<ul>
+<li><a href="struct.Channel.html" title="struct qnx_ipc::Channel"><code>Channel</code></a> and <a href="struct.NamedChannel.html" title="struct qnx_ipc::NamedChannel"><code>NamedChannel</code></a> receive; <a href="struct.Connection.html" title="struct qnx_ipc::Connection"><code>Connection</code></a> sends.</li>
+<li>A <a href="trait.Message.html" title="trait qnx_ipc::Message"><code>Message</code></a> is a plain-data (<code>bytemuck::Pod</code>) type with a <code>KIND</code>; it goes
+on the wire as a 4-byte <a href="struct.Header.html" title="struct qnx_ipc::Header"><code>Header</code></a> plus its bytes, so C code can speak the
+same protocol.</li>
+<li>A received <a href="struct.Request.html" title="struct qnx_ipc::Request"><code>Request</code></a> is answered at most once, by
+<a href="struct.Request.html#method.reply" title="method qnx_ipc::Request::reply"><code>reply</code></a> or <a href="struct.Request.html#method.reply_error" title="method qnx_ipc::Request::reply_error"><code>reply_error</code></a>. If it
+is dropped unanswered it replies <code>ENOSYS</code> (<code>EIO</code> during a panic): a
+request that is dropped, or whose handler panics, still answers its
+client (the limits, such as a request leaked with <code>mem::forget</code>, are
+listed under “Known limits” in <code>docs/architecture.md</code>). A request borrows
+the channel it came from, so it cannot outlive it.</li>
+<li><a href="struct.Channel.html#method.serve" title="method qnx_ipc::Channel::serve"><code>Channel::serve</code></a> runs a <a href="trait.Handler.html" title="trait qnx_ipc::Handler"><code>Handler</code></a> over every message and pulse, with
+each call inside <code>catch_unwind</code>.</li>
+<li><a href="struct.Connection.html#method.send_timeout" title="method qnx_ipc::Connection::send_timeout"><code>Connection::send_timeout</code></a> and <a href="struct.Channel.html#method.receive_timeout" title="method qnx_ipc::Channel::receive_timeout"><code>Channel::receive_timeout</code></a> (and the
+<code>NamedChannel</code> and byte-message forms) give up with <code>ETIMEDOUT</code>
+(<a href="enum.Error.html#method.is_timeout" title="method qnx_ipc::Error::is_timeout"><code>Error::is_timeout</code></a>) after a deadline, through the kernel’s
+<code>TimerTimeout</code>. On a channel with <a href="struct.ChannelFlags.html#associatedconstant.UNBLOCK" title="associated constant qnx_ipc::ChannelFlags::UNBLOCK"><code>ChannelFlags::UNBLOCK</code></a>, which every
+<code>NamedChannel</code> has, QNX keeps a client whose message was already received
+waiting for its answer; see <code>send_timeout</code>.</li>
+<li>A server may hold a <a href="struct.Request.html" title="struct qnx_ipc::Request"><code>Request</code></a> and keep receiving into other buffers (a
+deferred reply). An unblock pulse names the held request whose client
+wants to stop waiting (<a href="struct.Pulse.html#method.rcvid" title="method qnx_ipc::Pulse::rcvid"><code>Pulse::rcvid</code></a>, <a href="struct.Request.html#method.rcvid" title="method qnx_ipc::Request::rcvid"><code>Request::rcvid</code></a>), and a client
+process that dies cannot pass its receive id on to the next client: its
+server connection is released only after its last held request.</li>
+<li><a href="struct.Pulse.html" title="struct qnx_ipc::Pulse"><code>Pulse</code></a>s are small non-blocking notifications; a <a href="struct.PulseTimer.html" title="struct qnx_ipc::PulseTimer"><code>PulseTimer</code></a> sends one
+periodically and borrows its connection, so it cannot outlive it.</li>
+</ul>
+<p>Every kernel object is released when its owner drops. The safety argument
+(each <code>unsafe</code> block and why the API around it is sound) is in
+<code>docs/architecture.md</code> in the repository.</p>
+<p>The server thread runs at the priority of the client it is serving (QNX
+priority inheritance) unless the channel has
+<a href="struct.ChannelFlags.html#associatedconstant.FIXED_PRIORITY" title="associated constant qnx_ipc::ChannelFlags::FIXED_PRIORITY"><code>ChannelFlags::FIXED_PRIORITY</code></a>.</p>
+<h2 id="example"><a class="doc-anchor" href="#example">§</a>Example</h2>
+<p>A server thread and a client in one process (<code>examples/ping_pong.rs</code>):</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="doccomment">//! A server and a client in one process, talking over a QNX channel with typed
+//! messages: the client sends `Ping { n: 41 }`, the server replies
+//! `Pong { n: 42 }` and stops.
+//!
+//! `cargo run -p qnx-ipc --example ping_pong --target x86_64-pc-nto-qnx800`
+
+</span><span class="kw">use </span>std::ops::ControlFlow;
+<span class="kw">use </span>std::thread;
+
+<span class="kw">use </span>qnx_ipc::{Channel, ChannelFlags, Connection, Handler, Message, RecvBuf, Request};
+
+<span class="attr">#[repr(C)]
+#[derive(Debug, Clone, Copy, bytemuck::Pod, bytemuck::Zeroable)]
+</span><span class="kw">struct </span>Ping {
+    n: u32,
+}
+
+<span class="kw">impl </span>Message <span class="kw">for </span>Ping {
+    <span class="kw">const </span>KIND: u16 = <span class="number">0x201</span>; <span class="comment">// user kinds start at 0x200
+</span>}
+
+<span class="attr">#[repr(C)]
+#[derive(Debug, Clone, Copy, bytemuck::Pod, bytemuck::Zeroable)]
+</span><span class="kw">struct </span>Pong {
+    n: u32,
+}
+
+<span class="kw">struct </span>Server;
+
+<span class="kw">impl </span>Handler <span class="kw">for </span>Server {
+    <span class="kw">fn </span>on_message(<span class="kw-2">&amp;mut </span><span class="self">self</span>, req: Request&lt;<span class="lifetime">'_</span>&gt;) -&gt; qnx_ipc::Result&lt;ControlFlow&lt;()&gt;&gt; {
+        <span class="comment">// A short or foreign message fails here; the dropped request then
+        // answers the client ENOSYS, so it is not left blocked.
+        </span><span class="kw">let </span>ping: Ping = req.decode()<span class="question-mark">?</span>;
+        req.reply(<span class="kw-2">&amp;</span>Pong { n: ping.n + <span class="number">1 </span>})<span class="question-mark">?</span>;
+        <span class="prelude-val">Ok</span>(ControlFlow::Break(())) <span class="comment">// one request, then stop
+    </span>}
+}
+
+<span class="kw">fn </span>main() -&gt; qnx_ipc::Result&lt;()&gt; {
+    <span class="kw">let </span>channel = Channel::new(ChannelFlags::empty())<span class="question-mark">?</span>;
+    <span class="kw">let </span>conn = Connection::to_local(channel.id())<span class="question-mark">?</span>;
+    <span class="comment">// The server thread owns the channel. If the send fails, `?` returns from
+    // `main` and the process exits, server thread included; joining a server
+    // that never got its message would wait forever.
+    </span><span class="kw">let </span>server = thread::spawn(<span class="kw">move </span>|| channel.serve(<span class="kw-2">&amp;mut </span>RecvBuf::with_capacity(<span class="number">64</span>), <span class="kw-2">&amp;mut </span>Server));
+    <span class="kw">let </span>pong: Pong = conn.send(<span class="kw-2">&amp;</span>Ping { n: <span class="number">41 </span>})<span class="question-mark">?</span>;
+    <span class="macro">println!</span>(<span class="string">"sent ping 41, got pong {}"</span>, pong.n);
+    server.join().expect(<span class="string">"server thread panicked"</span>)
+}</code></pre></div>
+</div></details><h2 id="structs" class="section-header">Structs<a href="#structs" class="anchor">§</a></h2><ul class="item-table"><li><div class="item-name"><a class="struct" href="struct.Channel.html" title="struct qnx_ipc::Channel">Channel</a></div><div class="desc docblock-short">A QNX channel that this process receives messages and pulses on. Dropping it
+destroys it.</div></li><li><div class="item-name"><a class="struct" href="struct.ChannelFlags.html" title="struct qnx_ipc::ChannelFlags">Channel<wbr>Flags</a></div><div class="desc docblock-short">Flags for <a href="struct.Channel.html#method.new" title="associated function qnx_ipc::Channel::new"><code>Channel::new</code></a>, mapped to QNX’s <code>_NTO_CHF_*</code> values.</div></li><li><div class="item-name"><a class="struct" href="struct.Connection.html" title="struct qnx_ipc::Connection">Connection</a></div><div class="desc docblock-short">A connection to a channel, owned by this process. Dropping it detaches it
+(<code>ConnectDetach</code>), or closes it (<code>name_close</code>) if it came from
+<a href="struct.Connection.html#method.open" title="associated function qnx_ipc::Connection::open"><code>Connection::open</code></a>.</div></li><li><div class="item-name"><a class="struct" href="struct.Header.html" title="struct qnx_ipc::Header">Header</a></div><div class="desc docblock-short">The header in front of every typed message on the wire.</div></li><li><div class="item-name"><a class="struct" href="struct.NamedChannel.html" title="struct qnx_ipc::NamedChannel">Named<wbr>Channel</a></div><div class="desc docblock-short">A channel registered under a local name (<code>/dev/name/local/&lt;name&gt;</code>) with
+<code>name_attach</code>. Clients connect with
+<a href="struct.Connection.html#method.open" title="associated function qnx_ipc::Connection::open"><code>Connection::open</code></a>. Dropping it removes the name
+and destroys the channel (<code>name_detach</code>).</div></li><li><div class="item-name"><a class="struct" href="struct.Pulse.html" title="struct qnx_ipc::Pulse">Pulse</a></div><div class="desc docblock-short">A pulse received on a channel.</div></li><li><div class="item-name"><a class="struct" href="struct.PulseCode.html" title="struct qnx_ipc::PulseCode">Pulse<wbr>Code</a></div><div class="desc docblock-short">A pulse code open to user pulses: <code>0..=127</code>. Negative codes are reserved for
+the kernel.</div></li><li><div class="item-name"><a class="struct" href="struct.PulseTimer.html" title="struct qnx_ipc::PulseTimer">Pulse<wbr>Timer</a></div><div class="desc docblock-short">A kernel timer that sends a pulse on a connection at a fixed period. Dropping
+it deletes the timer.</div></li><li><div class="item-name"><a class="struct" href="struct.ReceiveId.html" title="struct qnx_ipc::ReceiveId">Receive<wbr>Id</a></div><div class="desc docblock-short">The kernel’s id for one received message (<code>rcvid_t</code>), for telling the
+requests a server holds apart: <a href="struct.Request.html#method.rcvid" title="method qnx_ipc::Request::rcvid"><code>Request::rcvid</code></a>
+and <a href="struct.Pulse.html#method.rcvid" title="method qnx_ipc::Pulse::rcvid"><code>Pulse::rcvid</code></a>. QNX reuses the number once the message is answered or
+its client is gone, so compare it only with requests that are still held.</div></li><li><div class="item-name"><a class="struct" href="struct.RecvBuf.html" title="struct qnx_ipc::RecvBuf">RecvBuf</a></div><div class="desc docblock-short">A buffer that messages and pulses are received into.</div></li><li><div class="item-name"><a class="struct" href="struct.Request.html" title="struct qnx_ipc::Request">Request</a></div><div class="desc docblock-short">A received message whose sender is blocked waiting for the answer.</div></li><li><div class="item-name"><a class="struct" href="struct.SenderInfo.html" title="struct qnx_ipc::SenderInfo">Sender<wbr>Info</a></div><div class="desc docblock-short">Who sent a request, from the kernel’s <code>_msg_info</code>.</div></li></ul><h2 id="enums" class="section-header">Enums<a href="#enums" class="anchor">§</a></h2><ul class="item-table"><li><div class="item-name"><a class="enum" href="enum.Error.html" title="enum qnx_ipc::Error">Error</a></div><div class="desc docblock-short">Everything that can go wrong in <code>qnx-ipc</code>.</div></li><li><div class="item-name"><a class="enum" href="enum.PulseKind.html" title="enum qnx_ipc::PulseKind">Pulse<wbr>Kind</a></div><div class="desc docblock-short">The meaning of a pulse code.</div></li><li><div class="item-name"><a class="enum" href="enum.Received.html" title="enum qnx_ipc::Received">Received</a></div><div class="desc docblock-short">What <a href="struct.Channel.html#method.receive" title="method qnx_ipc::Channel::receive"><code>Channel::receive</code></a> got: a message waiting for an answer, or a pulse.</div></li></ul><h2 id="traits" class="section-header">Traits<a href="#traits" class="anchor">§</a></h2><ul class="item-table"><li><div class="item-name"><a class="trait" href="trait.Handler.html" title="trait qnx_ipc::Handler">Handler</a></div><div class="desc docblock-short">What a server does with each message and pulse that <a href="struct.Channel.html#method.serve" title="method qnx_ipc::Channel::serve"><code>Channel::serve</code></a>
+receives.</div></li><li><div class="item-name"><a class="trait" href="trait.Message.html" title="trait qnx_ipc::Message">Message</a></div><div class="desc docblock-short">A plain-data message type with its wire kind.</div></li></ul><h2 id="types" class="section-header">Type Aliases<a href="#types" class="anchor">§</a></h2><ul class="item-table"><li><div class="item-name"><a class="type" href="type.Result.html" title="type qnx_ipc::Result">Result</a></div><div class="desc docblock-short">Result type of every fallible <code>qnx-ipc</code> API.</div></li></ul></section></div></main></body></html>

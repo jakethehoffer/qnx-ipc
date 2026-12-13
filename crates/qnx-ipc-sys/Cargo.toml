@@ -6,7 +6,11 @@ edition.workspace = true
 license.workspace = true
 repository.workspace = true
 rust-version.workspace = true
-publish = false
+readme = "README.md"
+documentation = "https://github.com/jakethehoffer/qnx-ipc/tree/main/crates/qnx-ipc-sys"
+homepage = "https://github.com/jakethehoffer/qnx-ipc"
+keywords = ["qnx", "neutrino", "ffi", "ipc", "rtos"]
+categories = ["external-ffi-bindings", "os"]
 
 [build-dependencies]
 bindgen = { version = "0.72", default-features = false, features = ["runtime"] }

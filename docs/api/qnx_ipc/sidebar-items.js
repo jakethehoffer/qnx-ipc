@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["Error","PulseKind","Received"],"struct":["Channel","ChannelFlags","Connection","Header","NamedChannel","Pulse","PulseCode","PulseTimer","ReceiveId","RecvBuf","Request","SenderInfo"],"trait":["Handler","Message"],"type":["Result"]};

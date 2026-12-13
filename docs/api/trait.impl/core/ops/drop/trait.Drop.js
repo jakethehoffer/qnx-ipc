@@ -1,0 +1,9 @@
+(function() {
+    var implementors = Object.fromEntries([["qnx_ipc",[["impl <a class=\"trait\" href=\"https://doc.rust-lang.org/1.85.1/core/ops/drop/trait.Drop.html\" title=\"trait core::ops::drop::Drop\">Drop</a> for <a class=\"struct\" href=\"qnx_ipc/struct.Channel.html\" title=\"struct qnx_ipc::Channel\">Channel</a>"],["impl <a class=\"trait\" href=\"https://doc.rust-lang.org/1.85.1/core/ops/drop/trait.Drop.html\" title=\"trait core::ops::drop::Drop\">Drop</a> for <a class=\"struct\" href=\"qnx_ipc/struct.Connection.html\" title=\"struct qnx_ipc::Connection\">Connection</a>"],["impl <a class=\"trait\" href=\"https://doc.rust-lang.org/1.85.1/core/ops/drop/trait.Drop.html\" title=\"trait core::ops::drop::Drop\">Drop</a> for <a class=\"struct\" href=\"qnx_ipc/struct.NamedChannel.html\" title=\"struct qnx_ipc::NamedChannel\">NamedChannel</a>"],["impl <a class=\"trait\" href=\"https://doc.rust-lang.org/1.85.1/core/ops/drop/trait.Drop.html\" title=\"trait core::ops::drop::Drop\">Drop</a> for <a class=\"struct\" href=\"qnx_ipc/struct.PulseTimer.html\" title=\"struct qnx_ipc::PulseTimer\">PulseTimer</a>&lt;'_&gt;"],["impl <a class=\"trait\" href=\"https://doc.rust-lang.org/1.85.1/core/ops/drop/trait.Drop.html\" title=\"trait core::ops::drop::Drop\">Drop</a> for <a class=\"struct\" href=\"qnx_ipc/struct.Request.html\" title=\"struct qnx_ipc::Request\">Request</a>&lt;'_&gt;"]]],["qnx_resmgr",[["impl <a class=\"trait\" href=\"https://doc.rust-lang.org/1.85.1/core/ops/drop/trait.Drop.html\" title=\"trait core::ops::drop::Drop\">Drop</a> for <a class=\"struct\" href=\"qnx_resmgr/struct.RunningManager.html\" title=\"struct qnx_resmgr::RunningManager\">RunningManager</a>"]]]]);
+    if (window.register_implementors) {
+        window.register_implementors(implementors);
+    } else {
+        window.pending_implementors = implementors;
+    }
+})()
+//{"start":57,"fragment_lengths":[1336,298]}
