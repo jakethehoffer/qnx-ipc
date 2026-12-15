@@ -1,5 +1,5 @@
 [package]
-name = "qnx-ipc"
+name = "qnx-native-ipc"
 description = "Safe Rust for QNX 8.0 native message passing, pulses and named channels"
 version.workspace = true
 edition.workspace = true
@@ -11,6 +11,10 @@ documentation = "https://jakethehoffer.github.io/qnx-ipc/api/qnx_ipc/"
 homepage = "https://github.com/jakethehoffer/qnx-ipc"
 keywords = ["qnx", "neutrino", "ipc", "message-passing", "rtos"]
 categories = ["os", "embedded", "api-bindings"]
+
+# Published as qnx-native-ipc (the name qnx-ipc was taken on crates.io); code imports it as `qnx_ipc`.
+[lib]
+name = "qnx_ipc"
 
 [dependencies]
 qnx-ipc-sys = { path = "../qnx-ipc-sys", version = "0.1.0" }

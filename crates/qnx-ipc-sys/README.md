@@ -10,7 +10,7 @@ function-like macros that bindgen cannot translate (`SIGEV_PULSE_INIT`, `SETIOV`
 `_RESMGR_PTR` and others) are written by hand.
 
 Calling these functions is `unsafe`. For a safe interface use
-[`qnx-ipc`](https://crates.io/crates/qnx-ipc) and
+[`qnx-native-ipc`](https://crates.io/crates/qnx-native-ipc) and
 [`qnx-resmgr`](https://crates.io/crates/qnx-resmgr).
 
 Repository and build instructions: <https://github.com/jakethehoffer/qnx-ipc>

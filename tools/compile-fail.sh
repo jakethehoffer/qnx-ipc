@@ -54,7 +54,7 @@ edition = "2021"
 publish = false
 
 [dependencies]
-qnx-ipc = { path = "$root/crates/qnx-ipc" }
+qnx-ipc = { package = "qnx-native-ipc", path = "$root/crates/qnx-ipc" }
 qnx-resmgr = { path = "$root/crates/qnx-resmgr" }
 bytemuck = { version = "1", features = ["derive"] }
 

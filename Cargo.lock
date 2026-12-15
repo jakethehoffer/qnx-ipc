@@ -150,7 +150,14 @@ dependencies = [
 ]
 
 [[package]]
-name = "qnx-ipc"
+name = "qnx-ipc-sys"
+version = "0.1.1"
+dependencies = [
+ "bindgen",
+]
+
+[[package]]
+name = "qnx-native-ipc"
 version = "0.1.0"
 dependencies = [
  "bitflags",
@@ -159,18 +166,11 @@ dependencies = [
 ]
 
 [[package]]
-name = "qnx-ipc-sys"
-version = "0.1.0"
-dependencies = [
- "bindgen",
-]
-
-[[package]]
 name = "qnx-resmgr"
 version = "0.1.0"
 dependencies = [
- "qnx-ipc",
  "qnx-ipc-sys",
+ "qnx-native-ipc",
 ]
 
 [[package]]
@@ -222,8 +222,8 @@ name = "safety-client"
 version = "0.1.0"
 dependencies = [
  "bytemuck",
- "qnx-ipc",
  "qnx-ipc-sys",
+ "qnx-native-ipc",
 ]
 
 [[package]]
@@ -265,8 +265,8 @@ name = "vsigd"
 version = "0.1.0"
 dependencies = [
  "bytemuck",
- "qnx-ipc",
  "qnx-ipc-sys",
+ "qnx-native-ipc",
  "qnx-resmgr",
 ]
 
@@ -275,7 +275,7 @@ name = "watchdog"
 version = "0.1.0"
 dependencies = [
  "bytemuck",
- "qnx-ipc",
+ "qnx-native-ipc",
 ]
 
 [[package]]

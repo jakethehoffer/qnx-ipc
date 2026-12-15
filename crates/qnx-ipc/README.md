@@ -1,7 +1,10 @@
-# qnx-ipc
+# qnx-native-ipc
 
 Safe Rust for QNX 8.0 native message passing: channels, typed messages, pulses,
 pulse timers, named channels, and send and receive timeouts.
+
+Add it as `qnx-native-ipc = "0.1"` and import it as `qnx_ipc` (the library is part of the
+[qnx-ipc](https://github.com/jakethehoffer/qnx-ipc) project).
 
 ```rust
 #[repr(C)]

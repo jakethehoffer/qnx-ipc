@@ -14,4 +14,4 @@ categories = ["os", "embedded", "api-bindings"]
 
 [dependencies]
 qnx-ipc-sys = { path = "../qnx-ipc-sys", version = "0.1.0" }
-qnx-ipc = { path = "../qnx-ipc", version = "0.1.0" }
+qnx-ipc = { package = "qnx-native-ipc", path = "../qnx-ipc", version = "0.1.0" }

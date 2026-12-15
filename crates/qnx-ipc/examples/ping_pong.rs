@@ -2,7 +2,7 @@
 //! messages: the client sends `Ping { n: 41 }`, the server replies
 //! `Pong { n: 42 }` and stops.
 //!
-//! `cargo run -p qnx-ipc --example ping_pong --target x86_64-pc-nto-qnx800`
+//! `cargo run -p qnx-native-ipc --example ping_pong --target x86_64-pc-nto-qnx800`
 
 use std::ops::ControlFlow;
 use std::thread;

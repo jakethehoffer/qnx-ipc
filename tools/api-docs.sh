@@ -10,7 +10,7 @@ cd "$(dirname "${BASH_SOURCE[0]}")/.."
 source tools/env.sh
 export CARGO_TARGET_DIR="$HOME/build/qnx-ipc-apidocs"
 rm -rf "$CARGO_TARGET_DIR/x86_64-unknown-linux-gnu/doc"
-env -u RUSTC cargo doc --no-deps -p qnx-ipc -p qnx-resmgr --target x86_64-unknown-linux-gnu
+env -u RUSTC cargo doc --no-deps -p qnx-native-ipc -p qnx-resmgr --target x86_64-unknown-linux-gnu
 rm -rf docs/api
 mkdir -p docs/api
 cp -r "$CARGO_TARGET_DIR/x86_64-unknown-linux-gnu/doc"/. docs/api/

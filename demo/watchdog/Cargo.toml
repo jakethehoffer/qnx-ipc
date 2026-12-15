@@ -9,5 +9,5 @@ rust-version.workspace = true
 publish = false
 
 [dependencies]
-qnx-ipc = { path = "../../crates/qnx-ipc" }
+qnx-ipc = { package = "qnx-native-ipc", path = "../../crates/qnx-ipc" }
 bytemuck = { version = "1", features = ["derive"] }
